@@ -1,0 +1,6 @@
+﻿dist/
+build/
+*.spec
+app.py
+*.bat
+demo.html

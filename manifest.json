@@ -1,0 +1,22 @@
+﻿{
+  "name": "人生规划导师",
+  "short_name": "规划导师",
+  "description": "219本经典知识蒸馏 · 60领域融汇贯通 · 你的专属行动方案",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06080d",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

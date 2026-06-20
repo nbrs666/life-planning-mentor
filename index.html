@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人生规划导师 | 219本经典知识蒸馏 · 60领域融汇贯通</title>
+  <meta name="theme-color" content="#6366f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="规划导师">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ---- 开场动画 ---- */
+.intro-overlay {
+  position: fixed;inset:0;z-index:100;
+  background:#06080d;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s,visibility .6s;
+}
+.intro-overlay.fade-out{opacity:0;visibility:hidden}
+.intro-content{text-align:center}
+.intro-badge{
+  display:inline-block;padding:6px 16px;border-radius:100px;
+  background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.2);
+  color:#6366f1;font-size:.8rem;font-weight:600;letter-spacing:.04em;
+  opacity:0;transform:translateY(10px);
+}
+.intro-badge.visible{opacity:1;transform:translateY(0);transition:all .5s cubic-bezier(.4,0,.2,1)}
+.intro-title{
+  font-size:2.6rem;font-weight:800;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#6366f1,#06b6d4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin:14px 0 10px;
+  opacity:0;transform:translateY(10px);
+}
+.intro-title.visible{opacity:1;transform:translateY(0);transition:all .5s .15s cubic-bezier(.4,0,.2,1)}
+.intro-desc{color:#9498b8;font-size:1.05rem;line-height:1.7;opacity:0;transform:translateY(10px)}
+.intro-desc.visible{opacity:1;transform:translateY(0);transition:all .5s .3s cubic-bezier(.4,0,.2,1)}
+.intro-desc strong{color:#6366f1;font-weight:700}
+.intro-desc em{font-style:normal;color:#06b6d4}
+.intro-stats{display:flex;gap:48px;margin-top:32px;justify-content:center}
+.intro-stat{text-align:center;opacity:0;transform:translateY(10px)}
+.intro-stat.visible{opacity:1;transform:translateY(0)}
+.intro-stat:nth-child(1).visible{transition:all .5s .5s cubic-bezier(.4,0,.2,1)}
+.intro-stat:nth-child(2).visible{transition:all .5s .65s cubic-bezier(.4,0,.2,1)}
+.intro-stat:nth-child(3).visible{transition:all .5s .8s cubic-bezier(.4,0,.2,1)}
+.intro-num{font-size:2.2rem;font-weight:800;color:#6366f1;font-variant-numeric:tabular-nums}
+
+/* Main hero fade in */
+#main-hero{transition:opacity .6s}
+#main-hero.show{opacity:1}
+
+@media(max-width:480px){
+  .intro-title{font-size:1.8rem}
+  .intro-stats{gap:28px}
+  .intro-num{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+  <div class="bg-particles" id="bg-particles"></div>
+
+  <!-- 开场动画层 -->
+  <div class="intro-overlay" id="intro-overlay">
+    <div class="intro-content">
+      <div class="hero-badge intro-badge" id="intro-badge">🧭 知识蒸馏引擎</div>
+      <h1 class="intro-title" id="intro-title">人生规划导师</h1>
+      <p class="intro-desc" id="intro-desc">
+        融合 <strong>219</strong> 本经典著作 · 跨越 <strong>60</strong> 个知识领域<br>
+        不为推荐书单，只为给你<em>可执行的行动方案</em>
+      </p>
+      <div class="intro-stats" id="intro-stats">
+        <div class="hero-stat intro-stat"><div class="stat-num intro-num" id="intro-n1">0</div><div class="stat-label">经典著作</div></div>
+        <div class="hero-stat intro-stat"><div class="stat-num intro-num" id="intro-n2">0</div><div class="stat-label">知识领域</div></div>
+        <div class="hero-stat intro-stat"><div class="stat-num intro-num" style="color:#06b6d4">∞</div><div class="stat-label">行动方案</div></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="main-hero" style="opacity:0">
+    <div class="hero-badge">🧭 知识蒸馏引擎</div>
+    <h1>人生规划导师</h1>
+    <p class="hero-desc">融合 <strong>219</strong> 本经典著作 · 跨越 <strong>60</strong> 个知识领域<br>不为推荐书单，只为给你<em>可执行的行动方案</em></p>
+  </header>
+
+  <main class="main">
+
+    <!-- 表单区 -->
+    <section class="form-section">
+      <div class="glass-card form-card">
+        <div class="form-card-header">
+          <span class="form-step-indicator">STEP 1</span>
+          <h2>告诉我你的现状</h2>
+        </div>
+        <form id="planner-form" autocomplete="off">
+
+          <!-- 身份切换 -->
+          <div class="identity-toggle">
+            <button type="button" class="identity-btn active" data-identity="worker" id="btn-worker">💼 职场人士</button>
+            <button type="button" class="identity-btn" data-identity="student" id="btn-student">🎒 在校学生</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>年龄阶段</label>
+              <div class="select-wrapper">
+                <select id="age" required>
+                  <option value="" disabled selected>选择年龄段</option>
+                  <option value="18-22">18–22 岁 · 探索期</option>
+                  <option value="23-26">23–26 岁 · 深耕期</option>
+                  <option value="27-30">27–30 岁 · 杠杆期</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>学历背景</label>
+              <div class="select-wrapper">
+                <select id="education" required>
+                  <option value="" disabled selected>选择学历</option>
+                  <option value="高中及以下">高中及以下</option>
+                  <option value="大专">大专</option>
+                  <option value="本科">本科</option>
+                  <option value="硕士">硕士</option>
+                  <option value="博士">博士</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group" id="industry-group">
+              <label>所在行业</label>
+              <div class="select-wrapper">
+                <select id="industry" required>
+                  <option value="" disabled selected>选择行业</option>
+                  <option value="IT/互联网">IT / 互联网</option>
+                  <option value="金融">金融</option>
+                  <option value="教育">教育</option>
+                  <option value="医疗">医疗</option>
+                  <option value="制造业">制造业</option>
+                  <option value="服务业">服务业</option>
+                  <option value="公务员">公务员</option>
+                  <option value="自由职业">自由职业</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group" id="major-group" style="display:none">
+              <label>专业方向</label>
+              <div class="select-wrapper">
+                <select id="major">
+                  <option value="" disabled selected>选择专业方向</option>
+                  <option value="理工科">理工科（CS/电子/机械等）</option>
+                  <option value="文社科">文社科（文学/法学/社会学等）</option>
+                  <option value="商科">商科（金融/管理/营销等）</option>
+                  <option value="医学">医学/药学</option>
+                  <option value="艺术">艺术/设计</option>
+                  <option value="其他">其他/未确定</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label id="salary-label">税前月薪</label>
+              <div class="select-wrapper">
+                <select id="salary" required>
+                  <option value="" disabled selected>选择区间</option>
+                  <option value="3k以下">3k 以下</option>
+                  <option value="3k-8k">3k – 8k</option>
+                  <option value="8k-15k">8k – 15k</option>
+                  <option value="15k-30k">15k – 30k</option>
+                  <option value="30k+">30k+</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label id="fatigue-label">学习/工作强度</label>
+              <div class="select-wrapper">
+                <select id="fatigue" required>
+                  <option value="" disabled selected>选择强度</option>
+                  <option value="轻松">😊 轻松</option>
+                  <option value="适中">🙂 适中</option>
+                  <option value="较累">😐 较累</option>
+                  <option value="996">😫 996</option>
+                  <option value="燃烧生命">🔥 透支中</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>首要目标</label>
+              <div class="select-wrapper">
+                <select id="priority" required>
+                  <option value="" disabled selected>选择优先级</option>
+                  <option value="搞钱">💰 搞钱</option>
+                  <option value="成长">📈 成长</option>
+                  <option value="平衡">⚖️ 平衡</option>
+                  <option value="转行">🔄 转行</option>
+                  <option value="迷茫">🔍 走出迷茫</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn-generate" id="generate-btn">
+            <span class="btn-text">生成我的专属行动方案</span>
+            <span class="btn-loading" style="display:none"><span class="spinner"></span> 分析中...</span>
+          </button>
+          <p class="form-hint">⌨️ Ctrl + Enter 快速生成 · 数据仅保存在本地</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 已保存方案 -->
+    <section class="saved-plans" id="saved-plans" style="display:none">
+      <div class="section-header">
+        <span class="section-icon">💾</span>
+        <h3>已保存的方案</h3>
+        <p>最多保存 3 份，点击可快速切换查看</p>
+      </div>
+      <div class="saved-grid" id="saved-grid"></div>
+    </section>
+
+    <!-- 结果区 -->
+    <section class="result-section" id="result-section">
+      
+      <div class="glass-card summary-card" id="summary-card">
+        <div class="summary-header">
+          <div class="summary-avatar" id="summary-avatar"></div>
+          <div>
+            <h2 id="summary-title"></h2>
+            <p id="summary-subtitle"></p>
+          </div>
+        </div>
+        <div class="summary-stats" id="summary-stats"></div>
+        <div class="summary-actions">
+          <button class="btn-glass btn-sm" id="save-plan-btn">💾 保存这份方案</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-icon">🧬</span>
+        <h3>蒸馏自经典的核心原则</h3>
+        <p>点击卡片展开查看该领域的具体行动——每条原则背后都有多本经典的交叉验证</p>
+      </div>
+      <div class="principles-grid" id="principles-grid"></div>
+
+      <div class="section-header">
+        <span class="section-icon">🗺️</span>
+        <h3>你的行动路线图</h3>
+        <p>勾选已完成的项目——进度自动保存在本地</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+
+      <div class="section-header">
+        <span class="section-icon">⚡</span>
+        <h3>风险预警 & 强度校准</h3>
+      </div>
+      <div class="risk-grid" id="risk-grid"></div>
+
+      <div class="section-header">
+        <span class="section-icon">🌱</span>
+        <h3>每日微习惯</h3>
+      </div>
+      <div class="habits-row" id="habits-row"></div>
+
+      <div class="action-row">
+        <button class="btn-glass" id="copy-btn">📋 复制完整方案</button>
+        <button class="btn-glass" id="print-btn">🖨️ 打印报告</button>
+        <button class="btn-glass" id="regenerate-btn">🔄 调整参数重新生成</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>知识蒸馏自 <strong>219</strong> 本著作 · <strong>60</strong> 个领域 · 不为罗列书单，只为可执行的行动</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/wisdom.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+
+<!-- 开场动画脚本 -->
+<script>
+(function(){
+  const overlay=document.getElementById('intro-overlay');
+  const badge=document.getElementById('intro-badge');
+  const title=document.getElementById('intro-title');
+  const desc=document.getElementById('intro-desc');
+  const stats=document.getElementById('intro-stats').children;
+  const mainHero=document.getElementById('main-hero');
+  const n1=document.getElementById('intro-n1');
+  const n2=document.getElementById('intro-n2');
+
+  function countUp(el,target,dur){
+    const s=0,t0=performance.now();
+    function t(now){const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.floor(s+(target-s)*e);if(p<1)requestAnimationFrame(t)}
+    requestAnimationFrame(t);
+  }
+
+  setTimeout(()=>badge.classList.add('visible'),300);
+  setTimeout(()=>title.classList.add('visible'),600);
+  setTimeout(()=>desc.classList.add('visible'),900);
+  setTimeout(()=>{for(let s of stats)s.classList.add('visible')},1100);
+  setTimeout(()=>{countUp(n1,219,1400);countUp(n2,60,1400)},1400);
+
+  // 数字跳动完成后停留 1.5 秒，再过渡
+  setTimeout(()=>{
+    overlay.classList.add('fade-out');
+    mainHero.classList.add('show');
+  },4600);
+
+  // 过渡动画结束后移除 DOM
+  setTimeout(()=>{if(overlay.parentNode)overlay.parentNode.removeChild(overlay)},5300);
+})();
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}
+</script>
+</body>
+</html>
